@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة التواصل</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f7a6d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لوحة التواصل">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f5f7f4;--surface:#fff;--ink:#1d2b2a;--line:#d5ddd8;--accent:#1f7a6d;--accent-ink:#fff;
+--c-need:#d8f0e2;--c-feel:#fde0e6;--c-food:#ffe8cc;--c-act:#dbe8fb;--c-talk:#fff3b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201f;--surface:#1d2e2c;--ink:#eef5f2;--line:#355250;--accent:#4fc3af;--accent-ink:#06201b;
+--c-need:#25463a;--c-feel:#4b2c35;--c-food:#4b3a22;--c-act:#243a5c;--c-talk:#4d4720}}
+:root[data-theme="dark"]{--bg:#14201f;--surface:#1d2e2c;--ink:#eef5f2;--line:#355250;--accent:#4fc3af;--accent-ink:#06201b;
+--c-need:#25463a;--c-feel:#4b2c35;--c-food:#4b3a22;--c-act:#243a5c;--c-talk:#4d4720}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 12px 8px;border-bottom:2px solid var(--line)}
+.strip{display:flex;gap:8px;align-items:stretch}
+#sentence{flex:1;min-height:84px;background:var(--surface);border:3px solid var(--accent);border-radius:20px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;overflow-x:auto}
+#sentence .hint{color:var(--ink);opacity:.55;font-size:1.05rem;align-self:center;padding:0 8px}
+.chip{display:flex;flex-direction:column;align-items:center;background:var(--bg);border-radius:14px;padding:4px 10px;min-width:60px}
+.chip span:first-child{font-size:2rem;line-height:1.1}
+.chip span:last-child{font-size:.95rem;font-weight:700}
+.side{display:flex;flex-direction:column;gap:6px}
+.act{border:0;border-radius:16px;padding:0 14px;font-weight:800;font-size:1.05rem;flex:1;min-width:84px}
+#speak{background:var(--accent);color:var(--accent-ink);font-size:1.2rem}
+#undo{background:var(--c-talk);border:2px solid var(--line)}
+#clear{background:var(--surface);border:2px solid var(--line)}
+.strip .side:nth-child(3){flex-direction:column}
+nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:none;border:3px solid transparent;border-radius:999px;padding:8px 16px;font-weight:700;font-size:1.05rem;background:var(--surface)}
+nav button[aria-selected="true"]{border-color:var(--ink)}
+main{padding:12px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-width:900px;margin:0 auto}
+.card{border:2px solid var(--line);border-radius:20px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:116px;justify-content:center;transition:transform .08s}
+.card:active{transform:scale(.94)}
+.card .e{font-size:3rem;line-height:1}
+.card .w{font-weight:800;font-size:1.15rem}
+.need{background:var(--c-need)}.feel{background:var(--c-feel)}.food{background:var(--c-food)}.act-c{background:var(--c-act)}.talk{background:var(--c-talk)}
+footer{padding:8px 12px 14px;text-align:center;font-size:.9rem;opacity:.75;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:6px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+:root{--c-fam:#e6dcf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-fam:#3a2f57}}
+:root[data-theme="dark"]{--c-fam:#3a2f57}
+.fam{background:var(--c-fam)}
+#panel{max-width:620px;margin:0 auto 24px;padding:16px;background:var(--surface);border:3px solid var(--accent);border-radius:20px;width:calc(100% - 24px)}
+#panel[hidden]{display:none}
+#panel h2{margin:0 0 10px;font-size:1.25rem}
+.frow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.frow input,.frow select{font:inherit;font-size:1.1rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+#pe{width:84px;text-align:center;font-size:1.6rem}
+#pw{flex:1;min-width:140px}
+.picks button{border:2px solid var(--line);background:var(--bg);border-radius:12px;font-size:1.6rem;padding:4px 8px}
+#padd{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;font-weight:800;font-size:1.1rem;padding:0 22px;min-height:48px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:1.1rem}
+.prow button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 14px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="strip">
+    <div id="sentence" aria-live="polite"></div>
+    <div class="side">
+      <button class="act" id="speak">🔊 انطق</button>
+    </div>
+    <div class="side">
+      <button class="act" id="undo">↩ تراجع</button>
+      <button class="act" id="clear">🗑 مسح</button>
+    </div>
+  </div>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main><div class="grid" id="grid" role="tabpanel"></div></main>
+<footer>
+  <label><input type="checkbox" id="auto" checked> انطق الكلمة عند لمسها</label>
+  <button class="act" id="parentBtn" style="flex:none;min-height:44px;background:var(--surface);border:2px solid var(--line)">⚙️ وضع الأهل</button><span id="warn"></span>
+</footer>
+<section id="panel" hidden>
+  <h2>إضافة كلمة جديدة</h2>
+  <div class="frow picks" id="picks"></div>
+  <div class="frow">
+    <input id="pe" maxlength="4" placeholder="🙂" aria-label="الرمز">
+    <input id="pw" maxlength="24" placeholder="الكلمة، مثل: ماما" aria-label="الكلمة">
+  </div>
+  <div class="frow">
+    <select id="pcat" aria-label="القسم"></select>
+    <button id="padd">إضافة</button>
+  </div>
+  <div id="plist"></div>
+</section>
+<script>
+var CATS=[
+{id:"talk",name:"كلمات سريعة",cls:"talk",items:[["🙋","أنا"],["👉","أريد"],["✅","نعم"],["❌","لا"],["🙏","من فضلك"],["😊","شكرًا"],["🔁","مرة أخرى"],["🛑","توقف"],["✔️","انتهيت"],["🆘","ساعدني"]]},
+{id:"need",name:"احتياجاتي",cls:"need",items:[["🚽","الحمّام"],["💧","ماء"],["😴","أنام"],["🛁","أستحم"],["🤗","حضن"],["🔇","هدوء"],["🛋️","أرتاح"],["🏠","البيت"],["💊","دواء"],["🧻","منديل"]]},
+{id:"feel",name:"مشاعري",cls:"feel",items:[["😀","سعيد"],["😢","حزين"],["😠","غاضب"],["😨","خائف"],["🤕","أتألم"],["🥱","تعبان"],["😖","مزعج"],["🤒","مريض"],["🥰","أحبك"],["😕","لا أفهم"]]},
+{id:"food",name:"أكل وشرب",cls:"food",items:[["🍞","خبز"],["🍎","تفاح"],["🍌","موز"],["🥛","حليب"],["🧃","عصير"],["🍚","أرز"],["🍗","دجاج"],["🍪","بسكويت"],["🍦","آيس كريم"],["😋","جائع"]]},
+{id:"act",name:"ألعاب وأنشطة",cls:"act-c",items:[["⚽","كرة"],["📱","جهاز"],["📺","تلفاز"],["🎨","رسم"],["📖","قصة"],["🎵","موسيقى"],["🧩","أحجية"],["🛝","حديقة"],["🚗","سيارة"],["🧸","دمية"]]}
+];
+CATS.push({id:"fam",name:"عائلتي",cls:"fam",items:[]});
+var KEY="aac-custom-v1",custom=[];
+try{custom=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){custom=[]}
+function saveCustom(){try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(e){}}
+var cur="talk",words=[];
+var tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),sent=document.getElementById("sentence");
+var synth=window.speechSynthesis,voice=null;
+function pickVoice(){if(!synth)return;var v=synth.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("ar")===0});voice=v[0]||null;
+ document.getElementById("warn").textContent=(synth.getVoices().length&&!voice)?"⚠️ لا يوجد صوت عربي في هذا الجهاز":""}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}else document.getElementById("warn").textContent="⚠️ النطق غير مدعوم في هذا المتصفح";
+function say(t){if(!synth||!t)return;synth.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";if(voice)u.voice=voice;u.rate=.85;synth.speak(u)}
+function renderTabs(){tabs.innerHTML="";CATS.forEach(function(c){var b=document.createElement("button");b.textContent=c.name;b.setAttribute("role","tab");
+ b.setAttribute("aria-selected",c.id===cur);b.className=c.cls;b.style.background="var(--c-"+(c.cls==="act-c"?"act":c.cls)+")";
+ b.onclick=function(){cur=c.id;renderTabs();renderGrid()};tabs.appendChild(b)})}
+function renderGrid(){var c=CATS.filter(function(x){return x.id===cur})[0];grid.innerHTML="";
+ c.items.concat(custom.filter(function(x){return x.cat===c.id}).map(function(x){return [x.e,x.w]})).forEach(function(it){var b=document.createElement("button");b.className="card "+c.cls;
+ b.innerHTML='<span class="e">'+it[0]+'</span><span class="w">'+it[1]+'</span>';
+ b.onclick=function(){words.push(it);renderSentence();if(document.getElementById("auto").checked)say(it[1])};grid.appendChild(b)})}
+function renderSentence(){sent.innerHTML="";if(!words.length){sent.innerHTML='<span class="hint">المسي الصور لتكوين جملة</span>'.replace("المسي","المس");return}
+ words.forEach(function(w){var d=document.createElement("div");d.className="chip";d.innerHTML="<span>"+w[0]+"</span><span>"+w[1]+"</span>";sent.appendChild(d)});
+ sent.scrollLeft=-sent.scrollWidth}
+document.getElementById("speak").onclick=function(){say(words.map(function(w){return w[1]}).join(" "))};
+document.getElementById("undo").onclick=function(){words.pop();renderSentence()};
+document.getElementById("clear").onclick=function(){words=[];renderSentence();if(synth)synth.cancel()};
+var panel=document.getElementById("panel"),pcat=document.getElementById("pcat"),pe=document.getElementById("pe"),pw=document.getElementById("pw");
+CATS.forEach(function(c){var o=document.createElement("option");o.value=c.id;o.textContent=c.name;pcat.appendChild(o)});
+pcat.value="fam";
+["👨","👩","👦","👧","👴","👵","🐱","🐶","🍫","🏫","🚌","🛒"].forEach(function(e){var b=document.createElement("button");b.textContent=e;b.onclick=function(){pe.value=e;pw.focus()};document.getElementById("picks").appendChild(b)});
+function catName(id){return CATS.filter(function(c){return c.id===id})[0].name}
+function renderList(){var l=document.getElementById("plist");l.innerHTML="";
+ if(!custom.length){var p=document.createElement("p");p.textContent="لم تضف كلمات بعد.";l.appendChild(p);return}
+ custom.forEach(function(x,i){var r=document.createElement("div");r.className="prow";var s=document.createElement("span");s.textContent=x.e+" "+x.w+" ("+catName(x.cat)+")";
+  var d=document.createElement("button");d.textContent="حذف";d.onclick=function(){custom.splice(i,1);saveCustom();renderList();renderGrid()};r.appendChild(s);r.appendChild(d);l.appendChild(r)})}
+document.getElementById("parentBtn").onclick=function(){panel.hidden=!panel.hidden;if(!panel.hidden){renderList();panel.scrollIntoView({behavior:"smooth"})}};
+document.getElementById("padd").onclick=function(){var w=pw.value.trim();if(!w){pw.focus();return}
+ custom.push({e:pe.value.trim()||"🔹",w:w,cat:pcat.value});saveCustom();pw.value="";pe.value="";cur=pcat.value;renderTabs();renderGrid();renderList()};
+renderTabs();renderGrid();renderSentence();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
